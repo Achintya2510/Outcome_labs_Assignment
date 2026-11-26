@@ -1,0 +1,2 @@
+"""Outcome document extraction service."""
+

@@ -1,0 +1,21 @@
+services:
+  extraction-service:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      LLM_BASE_URL: ${LLM_BASE_URL}
+      LLM_API_KEY: ${LLM_API_KEY}
+      PRIMARY_MODEL: ${PRIMARY_MODEL:-google/gemini-3.8-flash}
+      STRONG_MODEL: ${STRONG_MODEL:-openai/gpt-6.1-sol}
+      MAX_WORKERS: ${MAX_WORKERS:-4}
+      MAX_LLM_CONCURRENCY: ${MAX_LLM_CONCURRENCY:-4}
+      JOB_TIMEOUT_SECONDS: ${JOB_TIMEOUT_SECONDS:-1700}
+      DATA_DIR: /service/data
+    volumes:
+      - service-data:/service/data
+    restart: unless-stopped
+
+volumes:
+  service-data:
+
