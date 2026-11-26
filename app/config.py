@@ -1,8 +1,20 @@
 from functools import lru_cache
 from pathlib import Path
 
-from pydantic import Field
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+
+ALLOWED_MODELS = {
+    "google/gemini-3.8-flash",
+    "google/gemini-3.1-pro-preview",
+    "anthropic/claude-haiku-5.5",
+    "anthropic/claude-sonnet-5.5",
+    "openai/gpt-6-luna",
+    "openai/gpt-6.1-sol",
+    "z-ai/glm-5.3-flash",
+    "qwen/qwen3-vl-235b-a22b-instruct",
+    "deepseek/deepseek-v3.2",
+}
 
 
 class Settings(BaseSettings):
@@ -16,6 +28,13 @@ class Settings(BaseSettings):
     max_llm_concurrency: int = Field(4, alias="MAX_LLM_CONCURRENCY", ge=1, le=10)
     job_timeout_seconds: int = Field(1700, alias="JOB_TIMEOUT_SECONDS", ge=60, le=1790)
     data_dir: Path = Field(Path("data"), alias="DATA_DIR")
+
+    @field_validator("primary_model", "strong_model")
+    @classmethod
+    def listed_model_only(cls, value: str) -> str:
+        if value not in ALLOWED_MODELS:
+            raise ValueError(f"model is not permitted by the assignment: {value}")
+        return value
 
     @property
     def upload_dir(self) -> Path:
