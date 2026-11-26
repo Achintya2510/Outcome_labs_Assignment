@@ -62,7 +62,7 @@ def health() -> dict[str, str]:
 @app.post("/jobs", response_model=JobStatus, status_code=202)
 async def create_job(
     file: UploadFile = File(...),
-    schema: str = Form(...),
+    field_schema: str = Form(..., alias="schema"),
     webhook_url: str | None = Form(None),
     organization_id: str | None = Header(None, alias="X-Organization-Id"),
 ) -> JobStatus:
@@ -71,7 +71,7 @@ async def create_job(
     if extension not in ALLOWED_EXTENSIONS:
         raise ApiError(400, "UNSUPPORTED_FILE_TYPE", "file must be PDF, DOCX, XLSX, or CSV")
     try:
-        schema_data = json.loads(schema)
+        schema_data = json.loads(field_schema)
     except json.JSONDecodeError as exc:
         raise ApiError(400, "INVALID_SCHEMA", f"schema is not valid JSON: {exc.msg}") from exc
     _validate_schema(schema_data)
