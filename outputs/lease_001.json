@@ -1,0 +1,350 @@
+{
+  "schema": "lease_abstraction",
+  "entries": [
+    {
+      "tenant_name": {
+        "value": "M.J. Delacroix & Associates, P.C.",
+        "citation": "[Page 2] TENANT:                      M.J. Delacroix & Associates, P.C.",
+        "confidence": 1.0,
+        "page_numbers": [
+          2
+        ]
+      },
+      "landlord_legal_name": {
+        "value": "TRENT MA-II HOLLIS OFFICE PLAZA, INC.",
+        "citation": "[Page 2] LANDLORD:                    TRENT MA-II HOLLIS OFFICE PLAZA, INC.",
+        "confidence": 1.0,
+        "page_numbers": [
+          2
+        ]
+      },
+      "property_name": {
+        "value": "Hollis Office Plaza",
+        "citation": "[Page 2] BUILDING:                    Hollis Office Plaza",
+        "confidence": 1.0,
+        "page_numbers": [
+          2
+        ]
+      },
+      "building_address": {
+        "value": "1850 Hollis Road, Fairmont Hills, Illinois 60517",
+        "citation": "[Page 2] 1850 Hollis Road\n                             Fairmont Hills, Illinois 60517",
+        "confidence": 0.98,
+        "page_numbers": [
+          2
+        ]
+      },
+      "premises": {
+        "value": "Second Floor, West Section, Suite 214W",
+        "citation": "[Page 2] PREMISES:                    Second Floor, West Section, Suite 214W",
+        "confidence": 1.0,
+        "page_numbers": [
+          2
+        ]
+      },
+      "rentable_square_footage": {
+        "value": 1892,
+        "citation": "[Page 2] PREMISES RENTABLE AREA:      approximately 1,892 ________ square feet",
+        "confidence": 1.0,
+        "page_numbers": [
+          2
+        ]
+      },
+      "pro_rata_share": {
+        "value": 0.91,
+        "citation": "[Page 2] TENANT'S PROPORTIONATE SHARE:  0.91 ________ %",
+        "confidence": 1.0,
+        "page_numbers": [
+          2
+        ]
+      },
+      "permitted_use": {
+        "value": "General Office: Architecture",
+        "citation": "[Page 2] USE:                         General Office: Architecture",
+        "confidence": 1.0,
+        "page_numbers": [
+          2
+        ]
+      },
+      "lease_execution_date": {
+        "value": "1993-03-05",
+        "citation": "[Page 24] as Tenant, dated March 5, 1993",
+        "confidence": 0.99,
+        "page_numbers": [
+          24
+        ]
+      },
+      "lease_commencement_date": {
+        "value": "1993-05-01",
+        "citation": "[Page 2] COMMENCEMENT DATE:           May 1 __________________________, 19 93",
+        "confidence": 1.0,
+        "page_numbers": [
+          2
+        ]
+      },
+      "rent_commencement_date": {
+        "value": "1993-05-01",
+        "citation": "[Page 18] 05/01/93 - 04/30/94 | $ 23,184 | $ 1,932 | 12 | $ 23,184",
+        "confidence": 0.99,
+        "page_numbers": [
+          18
+        ]
+      },
+      "lease_expiration_date": {
+        "value": "1998-04-30",
+        "citation": "[Page 2] TERMINATION DATE:            April 30 ________________________, 19 98",
+        "confidence": 1.0,
+        "page_numbers": [
+          2
+        ]
+      },
+      "lease_term_months": {
+        "value": 60,
+        "citation": "[Page 2] TERM OF LEASE:               Five ________ years and no ______ months",
+        "confidence": 1.0,
+        "page_numbers": [
+          2
+        ]
+      },
+      "rent_schedule_start_dates": {
+        "value": [
+          "1993-05-01",
+          "1994-05-01",
+          "1995-05-01",
+          "1996-05-01",
+          "1997-05-01"
+        ],
+        "citation": "[Page 18] 05/01/93 - 04/30/94; [Page 18] 05/01/94 - 04/30/95; [Page 18] 05/01/95 - 04/30/96; [Page 18] 05/01/96 - 04/30/97; [Page 18] 05/01/97 - 04/30/98",
+        "confidence": 1.0,
+        "page_numbers": [
+          18
+        ]
+      },
+      "rent_schedule_end_dates": {
+        "value": [
+          "1994-04-30",
+          "1995-04-30",
+          "1996-04-30",
+          "1997-04-30",
+          "1998-04-30"
+        ],
+        "citation": "[Page 18] 05/01/93 - 04/30/94; 05/01/94 - 04/30/95; 05/01/95 - 04/30/96; 05/01/96 - 04/30/97; 05/01/97 - 04/30/98",
+        "confidence": 1.0,
+        "page_numbers": [
+          18
+        ]
+      },
+      "rent_schedule_monthly_rent": {
+        "value": [
+          1932,
+          1990,
+          2050,
+          2111,
+          2174
+        ],
+        "citation": "[Page 18] Monthly Installment | Number of Installments | Total Base Rent For Period\n05/01/93 - 04/30/94 | $ 23,184 | $ 1,932 | 12 | $ 23,184\n05/01/94 - 04/30/95 | $ 23,880 | $ 1,990 | 12 | $ 23,880\n05/01/95 - 04/30/96 | $ 24,600 | $ 2,050 | 12 | $ 24,600\n05/01/96 - 04/30/97 | $ 25,332 | $ 2,111 | 12 | $ 25,332\n05/01/97 - 04/30/98 | $ 26,088 | $ 2,174 | 12 | $ 26,088",
+        "confidence": 1.0,
+        "page_numbers": [
+          18
+        ]
+      },
+      "rent_schedule_annual_rent_per_rsf": {
+        "value": [
+          12.25,
+          12.62,
+          13.0,
+          13.39,
+          13.79
+        ],
+        "citation": "[Page 2] PREMISES RENTABLE AREA:      approximately 1,892 ________ square feet [Page 18] 05/01/93 - 04/30/94 | $ 23,184; 05/01/94 - 04/30/95 | $ 23,880; 05/01/95 - 04/30/96 | $ 24,600; 05/01/96 - 04/30/97 | $ 25,332; 05/01/97 - 04/30/98 | $ 26,088",
+        "confidence": 1.0,
+        "page_numbers": [
+          2,
+          18
+        ]
+      },
+      "total_base_rent": {
+        "value": 123084,
+        "citation": "[Page 18] Total: 60 | $ 123,084",
+        "confidence": 1.0,
+        "page_numbers": [
+          18
+        ]
+      },
+      "base_rent_escalation": {
+        "value": "fixed steps per schedule",
+        "citation": "[Page 18] 43. BASE RENT SCHEDULE.",
+        "confidence": 0.99,
+        "page_numbers": [
+          18
+        ]
+      },
+      "free_rent_months": {
+        "value": 0,
+        "citation": "[Page 18] Total: 60 | $ 123,084",
+        "confidence": 0.98,
+        "page_numbers": [
+          18
+        ]
+      },
+      "security_deposit_amount": {
+        "value": 2150,
+        "citation": "[Page 2] SECURITY DEPOSIT:            $ 2,400 (crossed out) \u2014 handwritten: 2150.M Delacroix",
+        "confidence": 1.0,
+        "page_numbers": [
+          2
+        ]
+      },
+      "letter_of_credit_required": {
+        "value": false,
+        "citation": "[Page 4] Tenant has deposited with Landlord the Security Deposit.",
+        "confidence": 0.98,
+        "page_numbers": [
+          4
+        ]
+      },
+      "expense_structure": {
+        "value": "Tenant's Proportionate Share of the actual increase in Direct Expenses or Taxes; Tenant shall not pay any increases in direct expenses and/or taxes during the first eighteen months of the lease term.",
+        "citation": "[Page 2] BASE YEAR (DIRECT EXPENSES): 19 93 [Page 17] Tenant's Proportionate Share of the actual increase in Direct Expenses or Taxes [Page 17] Tenant shall not pay any increases in direct expenses and/or taxes during the first eighteen months of the lease term.",
+        "confidence": 0.99,
+        "page_numbers": [
+          2,
+          17
+        ]
+      },
+      "base_year_expenses": {
+        "value": 1993,
+        "citation": "[Page 2] BASE YEAR (DIRECT EXPENSES): 19 93",
+        "confidence": 1.0,
+        "page_numbers": [
+          2
+        ]
+      },
+      "base_year_taxes": {
+        "value": 1993,
+        "citation": "[Page 2] BASE YEAR (TAXES):           19 93",
+        "confidence": 1.0,
+        "page_numbers": [
+          2
+        ]
+      },
+      "electricity_provision": {
+        "value": "Landlord agrees to furnish to the Premises during ordinary business hours of generally recognized business days (but exclusive in any event of weekends and legal holidays); electricity for lighting, convenience outlets and other direct uses. Tenant agrees to pay as additional rent to Landlord promptly upon demand therefor the cost of all such increased water and electric current consumed",
+        "citation": "[Page 7] Landlord agrees to furnish to the Premises during ordinary business hours of generally recognized business days (but exclusive in any event of weekends and legal holidays) [Page 7] electricity for lighting, convenience outlets and other direct uses. [Page 8] Tenant agrees to pay as additional rent to Landlord promptly upon demand therefor the cost of all such increased water and electric current consumed",
+        "confidence": 0.98,
+        "page_numbers": [
+          7,
+          8
+        ]
+      },
+      "parking_spaces": {
+        "value": null,
+        "citation": "",
+        "confidence": 1.0
+      },
+      "parking_monthly_charge": {
+        "value": null,
+        "citation": "",
+        "confidence": 1.0
+      },
+      "ti_allowance_total": {
+        "value": null,
+        "citation": "",
+        "confidence": 0.98
+      },
+      "renewal_option_exists": {
+        "value": false,
+        "citation": "",
+        "confidence": 0.96
+      },
+      "renewal_options_count": {
+        "value": 0,
+        "citation": "",
+        "confidence": 0.96
+      },
+      "renewal_term_months": {
+        "value": [],
+        "citation": "",
+        "confidence": 0.96
+      },
+      "renewal_notice_months": {
+        "value": [],
+        "citation": "",
+        "confidence": 0.96
+      },
+      "early_termination_right": {
+        "value": true,
+        "citation": "[Page 15] Tenant by written notice to Landlord may elect not to move to the other space and in lieu thereof terminate this Lease, effective 60 days after date of the original notice of relocating by Landlord.",
+        "confidence": 1.0,
+        "page_numbers": [
+          15
+        ]
+      },
+      "termination_fee_description": {
+        "value": null,
+        "citation": "",
+        "confidence": 0.98
+      },
+      "right_to_sublet": {
+        "value": "without the prior written consent of Landlord",
+        "citation": "[Page 6] Tenant shall not have the right to assign or pledge this Lease or to sublet the whole or any part of the Premises, whether voluntarily or by operation of law, or permit the use or occupancy of the Premises by anyone other than Tenant, or assign this Lease for security purposes, without the prior written consent of Landlord",
+        "confidence": 1.0,
+        "page_numbers": [
+          6
+        ]
+      },
+      "guarantor_name": {
+        "value": null,
+        "citation": "",
+        "confidence": 0.97
+      },
+      "broker_names": {
+        "value": [
+          "Meridian Commercial Realty Group, Inc."
+        ],
+        "citation": "[Page 2] REAL ESTATE BROKER DUE COMMISSION:  Meridian Commercial Realty Group, Inc.",
+        "confidence": 1.0,
+        "page_numbers": [
+          2
+        ]
+      },
+      "late_fee": {
+        "value": "the greater of: (a) $75.00, or (b) a sum equal to 6% of the unpaid rent or other payment",
+        "citation": "[Page 3] when such amount remains due and unpaid ten days after said amount is due, such amount shall be increased by a late charge in an amount equal to the greater of: (a) $75.00, or (b) a sum equal to 6% of the unpaid rent or other payment. The amount of the late charge to be paid by Tenant shall be reassessed and added to Tenant's obligation for each successive monthly period until paid.",
+        "confidence": 1.0,
+        "page_numbers": [
+          3
+        ]
+      },
+      "holdover_rent": {
+        "value": "150% of the amount of the Annual Rent for the last period prior to the date of such termination plus all Rent Adjustments as provided for in Article 41 prorated on a daily basis",
+        "citation": "[Page 8] 150% of the amount of the Annual Rent for the last period prior to the date of such termination plus all Rent Adjustments as provided for in Article 41 prorated on a daily basis",
+        "confidence": 1.0,
+        "page_numbers": [
+          8
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "model_calls": 10,
+    "tokens_in": 116390,
+    "tokens_out": 33115,
+    "cost_usd": 0.1925105,
+    "models": {
+      "z-ai/glm-5.3-flash": {
+        "calls": 7,
+        "tokens_in": 52984,
+        "tokens_out": 29715,
+        "cost_usd": 0.0
+      },
+      "openai/gpt-6.1-sol": {
+        "calls": 3,
+        "tokens_in": 63406,
+        "tokens_out": 3400,
+        "cost_usd": 0.1925105
+      }
+    },
+    "latency_ms": 255264
+  }
+}

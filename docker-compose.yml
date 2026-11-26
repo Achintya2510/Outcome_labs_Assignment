@@ -7,6 +7,7 @@ services:
       LLM_BASE_URL: ${LLM_BASE_URL}
       LLM_API_KEY: ${LLM_API_KEY}
       PRIMARY_MODEL: ${PRIMARY_MODEL:-google/gemini-3.8-flash}
+      SCAN_MODEL: ${SCAN_MODEL:-z-ai/glm-5.3-flash}
       STRONG_MODEL: ${STRONG_MODEL:-openai/gpt-6.1-sol}
       MAX_WORKERS: ${MAX_WORKERS:-4}
       MAX_LLM_CONCURRENCY: ${MAX_LLM_CONCURRENCY:-4}

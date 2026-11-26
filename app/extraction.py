@@ -2,6 +2,7 @@ import json
 import logging
 import re
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date
 from pathlib import Path
 from typing import Any, Callable
@@ -11,7 +12,7 @@ from dateutil import parser as date_parser
 from app.config import Settings
 from app.llm import LLMGateway, UsageTracker
 from app.models import StoredJob
-from app.parsers import ParsedDocument, SourceBlock, parse_document
+from app.parsers import PageImage, ParsedDocument, SourceBlock, parse_document
 
 logger = logging.getLogger(__name__)
 
@@ -21,7 +22,11 @@ Return valid JSON only. Every requested field must be present. Use null with an 
 when evidence is missing. Citations must be short verbatim evidence prefixed by the exact source
 location shown in square brackets. Numbers must be JSON numbers without currency symbols or
 separators. Dates must use YYYY-MM-DD. Percentages use the number printed, not a fraction.
-Confidence is a number from 0 to 1."""
+Confidence is a number from 0 to 1. For descriptive legal fields, copy a short but semantically
+complete phrase from the document rather than paraphrasing or dropping qualifiers. When a field
+asks for a list, always return a JSON list even when it has only one item. Distinguish a contractual
+rent period's start from a payment date delayed by free-rent or abatement provisions. For computed
+fields, perform the arithmetic from cited source values and account for abatements."""
 
 
 def extract_document(
@@ -37,7 +42,7 @@ def extract_document(
 
     if parsed.page_images:
         update_stage("READING_SCANS")
-        partial = not _transcribe_scans(parsed, gateway, settings.primary_model) or partial
+        partial = not _transcribe_scans(parsed, gateway, settings.scan_model) or partial
 
     update_stage("EXTRACTING")
     fields: dict[str, Any] = job.schema_data["fields"]
@@ -51,9 +56,10 @@ def extract_document(
     if primary:
         raw_entries: list[dict[str, Any]] = []
         context = "\n".join(block.tagged_text() for block in parsed.blocks[:6])
-        chunks = _table_chunks(parsed)
-        for index, chunk in enumerate(chunks, start=1):
-            update_stage(f"EXTRACTING_TABLE_{index}_OF_{len(chunks)}")
+        chunks = _table_chunks(parsed, len(fields))
+        update_stage(f"EXTRACTING_TABLE_0_OF_{len(chunks)}")
+
+        def extract_chunk(index: int, chunk: str) -> tuple[int, list[dict[str, Any]], bool]:
             chunk_evidence = (
                 "GLOBAL DOCUMENT CONTEXT (for document-level fields only; do not create rows "
                 f"from this section):\n{context}\n\nROW CHUNK (extract rows only from this section):\n{chunk}"
@@ -81,8 +87,27 @@ def extract_document(
                 except Exception:
                     logger.exception("table chunk %s failed after escalation", index)
                     chunk_entries = []
-                    partial = True
-            raw_entries.extend(chunk_entries)
+                    return index, chunk_entries, True
+            return index, chunk_entries, False
+
+        ordered_chunks: dict[int, list[dict[str, Any]]] = {}
+        table_failed = False
+        parallelism = min(len(chunks), settings.max_llm_concurrency)
+        with ThreadPoolExecutor(max_workers=parallelism, thread_name_prefix="table-chunk") as pool:
+            futures = {
+                pool.submit(extract_chunk, index, chunk): index
+                for index, chunk in enumerate(chunks, start=1)
+            }
+            completed = 0
+            for future in as_completed(futures):
+                index, chunk_entries, failed = future.result()
+                ordered_chunks[index] = chunk_entries
+                table_failed = table_failed or failed
+                completed += 1
+                update_stage(f"EXTRACTING_TABLE_{completed}_OF_{len(chunks)}")
+        for index in sorted(ordered_chunks):
+            raw_entries.extend(ordered_chunks[index])
+        partial = partial or table_failed
         raw_entries = _deduplicate_entries(raw_entries, primary)
         if not raw_entries:
             raw_entries = [{}]
@@ -91,10 +116,11 @@ def extract_document(
     else:
         merged: dict[str, Any] = {}
         for field_batch in _batches(fields, 14):
+            preferred_model = _preferred_model(field_batch, settings)
             try:
                 batch_entries = _extract_batch(
                     gateway,
-                    settings.primary_model,
+                    preferred_model,
                     job.schema_data,
                     field_batch,
                     evidence,
@@ -133,33 +159,49 @@ def _transcribe_scans(parsed: ParsedDocument, gateway: LLMGateway, model: str) -
     for start in range(0, len(parsed.page_images), 4):
         images = parsed.page_images[start : start + 4]
         page_list = [image.page_number for image in images]
-        prompt = (
-            "Transcribe the attached document pages faithfully, preserving headings, table rows, "
-            f"columns, and values. Pages: {page_list}. Return "
-            '{"pages":[{"page":1,"text":"complete transcription"}]}.'
-        )
         try:
-            response = gateway.json_completion(
-                model=model,
-                system_prompt="You are an accurate document OCR and table-transcription system.",
-                user_prompt=prompt,
-                images=images,
-                max_tokens=12_000,
-            )
-            returned = response.get("pages", [])
-            for page in returned if isinstance(returned, list) else []:
-                if not isinstance(page, dict) or not isinstance(page.get("text"), str):
-                    continue
-                page_number = int(page.get("page", 0))
-                if page_number in page_list and page["text"].strip():
-                    parsed.blocks.append(
-                        SourceBlock(f"Page {page_number}", page["text"].strip(), page_number)
-                    )
+            parsed.blocks.extend(_transcribe_image_batch(images, gateway, model))
         except Exception:
             logger.exception("scan transcription failed for pages %s", page_list)
-            complete = False
+            recovered = True
+            for image in images:
+                try:
+                    parsed.blocks.extend(_transcribe_image_batch([image], gateway, model))
+                except Exception:
+                    logger.exception("single-page transcription failed for page %s", image.page_number)
+                    recovered = False
+            complete = complete and recovered
     parsed.blocks.sort(key=lambda block: block.page_number or 0)
     return complete
+
+
+def _transcribe_image_batch(
+    images: list[PageImage], gateway: LLMGateway, model: str
+) -> list[SourceBlock]:
+    page_list = [image.page_number for image in images]
+    prompt = (
+        "Transcribe the attached document pages faithfully, preserving headings, table rows, "
+        f"columns, and values. Pages: {page_list}. Return "
+        '{"pages":[{"page":1,"text":"complete transcription"}]}.'
+    )
+    response = gateway.json_completion(
+        model=model,
+        system_prompt="You are an accurate document OCR and table-transcription system.",
+        user_prompt=prompt,
+        images=images,
+        max_tokens=12_000,
+    )
+    returned = response.get("pages", [])
+    blocks: list[SourceBlock] = []
+    for page in returned if isinstance(returned, list) else []:
+        if not isinstance(page, dict) or not isinstance(page.get("text"), str):
+            continue
+        page_number = int(page.get("page", 0))
+        if page_number in page_list and page["text"].strip():
+            blocks.append(SourceBlock(f"Page {page_number}", page["text"].strip(), page_number))
+    if not blocks:
+        raise ValueError(f"vision model returned no transcription for pages {page_list}")
+    return blocks
 
 
 def _extract_batch(
@@ -179,9 +221,14 @@ def _extract_batch(
         }
         for key, definition in fields.items()
     }
+    primary_key = next(
+        (key for key, definition in fields.items() if definition.get("primary") is True), None
+    )
     row_instruction = (
-        "This is a row-based schema. Return one entry for every detail row in the relevant table, "
-        "excluding headers, subtotals, and totals unless the field descriptions explicitly request them."
+        f"This is a row-based schema whose primary field is {primary_key!r}. Return one entry for "
+        "EVERY row in the ROW CHUNK that has a non-empty data value for that primary field. Do not "
+        "omit zero-activity rows, category rows, subtotals, or totals when they carry a primary value. "
+        "Exclude headings and column headers that do not carry a real primary data value."
         if table_mode
         else "This is a document-level extraction. Return exactly one entry."
     )
@@ -206,8 +253,8 @@ DOCUMENT EVIDENCE:
         max_tokens=16_000 if table_mode else 8_000,
     )
     entries = response.get("entries")
-    if not isinstance(entries, list) or not entries:
-        raise ValueError("model did not return a non-empty entries list")
+    if not isinstance(entries, list) or (not entries and not table_mode):
+        raise ValueError("model did not return the required entries list")
     return [entry for entry in entries if isinstance(entry, dict)]
 
 
@@ -243,17 +290,31 @@ def _normalize_entry(
     return normalized
 
 
-def _normalize_value(value: Any, key: str, definition: dict[str, Any]) -> Any:
-    if value is None or isinstance(value, (bool, int, float)):
+def _normalize_value(
+    value: Any, key: str, definition: dict[str, Any], *, allow_list_coercion: bool = True
+) -> Any:
+    description = f"{key} {definition.get('name', '')} {definition.get('description', '')}".lower()
+    expects_list = allow_list_coercion and bool(
+        re.search(r"\b(list|one list item|names? of all)\b", description)
+    )
+    if value is None:
+        return value
+    if expects_list and not isinstance(value, list):
+        return [_normalize_value(value, key, definition, allow_list_coercion=False)]
+    if isinstance(value, (bool, int, float)):
         return value
     if isinstance(value, list):
-        return [_normalize_value(item, key, definition) for item in value]
+        return [
+            _normalize_value(item, key, definition, allow_list_coercion=False)
+            for item in value
+        ]
     if not isinstance(value, str):
         return str(value)
     stripped = value.strip()
-    if not stripped or stripped.lower() in {"null", "none", "n/a", "not found", "unknown"}:
+    if not stripped or stripped.lower() in {
+        "null", "none", "n/a", "not found", "unknown", "-", "--", "-- vacant --"
+    }:
         return None
-    description = f"{key} {definition.get('name', '')} {definition.get('description', '')}".lower()
     if "date" in description:
         try:
             parsed_date: date = date_parser.parse(stripped, fuzzy=False).date()
@@ -304,7 +365,19 @@ def _batches(fields: dict[str, Any], size: int) -> list[dict[str, Any]]:
     return [dict(items[index : index + size]) for index in range(0, len(items), size)]
 
 
-def _table_chunks(parsed: ParsedDocument) -> list[str]:
+def _preferred_model(fields: dict[str, Any], settings: Settings) -> str:
+    calculation_terms = ("calculate", "computed", "compute ", "sum of", "difference between", "derive")
+    descriptions = " ".join(
+        str(definition.get("description", "")).lower() for definition in fields.values()
+    )
+    return (
+        settings.strong_model
+        if any(term in descriptions for term in calculation_terms)
+        else settings.primary_model
+    )
+
+
+def _table_chunks(parsed: ParsedDocument, field_count: int) -> list[str]:
     if parsed.kind == "pdf":
         groups = [[block] for block in parsed.blocks]
         max_groups, max_chars = 2, 35_000
@@ -316,7 +389,8 @@ def _table_chunks(parsed: ParsedDocument) -> list[str]:
                 groups.append([block])
             else:
                 groups[-1].append(block)
-        max_groups, max_chars = 18, 32_000
+        # Bound expected output size: every logical row repeats every field result.
+        max_groups, max_chars = max(4, min(18, 110 // field_count)), 24_000
     else:
         groups = [[block] for block in parsed.blocks]
         max_groups, max_chars = 20, 32_000

@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from typing import Any
 
 import httpx
+from json_repair import repair_json
 
 from app.config import Settings
 from app.parsers import PageImage
@@ -30,31 +31,34 @@ class ModelUsage:
 @dataclass
 class UsageTracker:
     models: dict[str, ModelUsage] = field(default_factory=dict)
+    _lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
 
     def record(self, model: str, usage: dict[str, Any] | None) -> None:
-        item = self.models.setdefault(model, ModelUsage())
-        item.calls += 1
-        usage = usage or {}
-        item.tokens_in += int(usage.get("prompt_tokens") or usage.get("input_tokens") or 0)
-        item.tokens_out += int(usage.get("completion_tokens") or usage.get("output_tokens") or 0)
-        item.cost_usd += float(usage.get("cost") or 0)
+        with self._lock:
+            item = self.models.setdefault(model, ModelUsage())
+            item.calls += 1
+            usage = usage or {}
+            item.tokens_in += int(usage.get("prompt_tokens") or usage.get("input_tokens") or 0)
+            item.tokens_out += int(usage.get("completion_tokens") or usage.get("output_tokens") or 0)
+            item.cost_usd += float(usage.get("cost") or 0)
 
     def metadata(self) -> dict[str, Any]:
-        return {
-            "model_calls": sum(item.calls for item in self.models.values()),
-            "tokens_in": sum(item.tokens_in for item in self.models.values()),
-            "tokens_out": sum(item.tokens_out for item in self.models.values()),
-            "cost_usd": round(sum(item.cost_usd for item in self.models.values()), 8),
-            "models": {
-                model: {
-                    "calls": item.calls,
-                    "tokens_in": item.tokens_in,
-                    "tokens_out": item.tokens_out,
-                    "cost_usd": round(item.cost_usd, 8),
-                }
-                for model, item in self.models.items()
-            },
-        }
+        with self._lock:
+            return {
+                "model_calls": sum(item.calls for item in self.models.values()),
+                "tokens_in": sum(item.tokens_in for item in self.models.values()),
+                "tokens_out": sum(item.tokens_out for item in self.models.values()),
+                "cost_usd": round(sum(item.cost_usd for item in self.models.values()), 8),
+                "models": {
+                    model: {
+                        "calls": item.calls,
+                        "tokens_in": item.tokens_in,
+                        "tokens_out": item.tokens_out,
+                        "cost_usd": round(item.cost_usd, 8),
+                    }
+                    for model, item in self.models.items()
+                },
+            }
 
 
 class LLMGateway:
@@ -105,9 +109,8 @@ class LLMGateway:
             raw_content = "".join(
                 part.get("text", "") for part in raw_content if isinstance(part, dict)
             )
-        parsed = _parse_json(str(raw_content))
         self.tracker.record(model, response.get("usage"))
-        return parsed
+        return _parse_json(str(raw_content))
 
     def _request(self, payload: dict[str, Any]) -> dict[str, Any]:
         headers = {
@@ -161,9 +164,10 @@ def _parse_json(content: str) -> dict[str, Any]:
         value = json.loads(cleaned)
     except json.JSONDecodeError:
         start, end = cleaned.find("{"), cleaned.rfind("}")
-        if start < 0 or end <= start:
+        if start < 0:
             raise ValueError("model response did not contain a JSON object")
-        value = json.loads(cleaned[start : end + 1])
+        candidate = cleaned[start : end + 1] if end > start else cleaned[start:]
+        value = json.loads(repair_json(candidate))
     if not isinstance(value, dict):
         raise ValueError("model response JSON must be an object")
     return value

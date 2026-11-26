@@ -1,4 +1,5 @@
 import logging
+import threading
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Callable
@@ -59,6 +60,13 @@ class JobManager:
             logger.error("job %s disappeared before execution", job_id)
             return
         self.store.transition(job_id, JobState.RUNNING, stage="PARSING")
+        deadline = threading.Timer(
+            self.settings.job_timeout_seconds,
+            self._mark_timed_out,
+            args=(job_id,),
+        )
+        deadline.daemon = True
+        deadline.start()
 
         def update_stage(stage: str) -> None:
             self.store.transition(job_id, JobState.RUNNING, stage=stage)
@@ -74,9 +82,22 @@ class JobManager:
                 JobState.FAILED,
                 error=ErrorInfo(code="EXTRACTION_FAILED", message=str(exc)[:1000]),
             )
+        finally:
+            deadline.cancel()
         final = self.store.get(job_id, organization_id)
         if final and final.webhook_url:
             self._deliver_webhook(final)
+
+    def _mark_timed_out(self, job_id: str) -> None:
+        logger.error("job %s exceeded its extraction deadline", job_id)
+        self.store.transition(
+            job_id,
+            JobState.FAILED,
+            error=ErrorInfo(
+                code="JOB_TIMEOUT",
+                message="job did not finish before the extraction deadline",
+            ),
+        )
 
     @staticmethod
     def _deliver_webhook(job: StoredJob) -> None:

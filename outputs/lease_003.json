@@ -1,0 +1,375 @@
+{
+  "schema": "lease_abstraction",
+  "entries": [
+    {
+      "tenant_name": {
+        "value": "KRESTMOOR INCORPORATED",
+        "citation": "[Page 3] KRESTMOOR INCORPORATED, an Illinois corporation, (\"Tenant\")",
+        "confidence": 1.0,
+        "page_numbers": [
+          3
+        ]
+      },
+      "landlord_legal_name": {
+        "value": "250 S. HARBOR LLC",
+        "citation": "[Page 3] 250 S. HARBOR LLC, an Illinois limited liability company, (\"Landlord\")",
+        "confidence": 1.0,
+        "page_numbers": [
+          3
+        ]
+      },
+      "property_name": {
+        "value": null,
+        "citation": "",
+        "confidence": 0.0
+      },
+      "building_address": {
+        "value": "250 South Harbor Street, Chicago, Illinois 60606",
+        "citation": "[Page 3] known as 250 South Harbor Street, Chicago, Illinois 60606",
+        "confidence": 1.0,
+        "page_numbers": [
+          3
+        ]
+      },
+      "premises": {
+        "value": "Suite 500",
+        "citation": "[Page 3] known as Suite 500",
+        "confidence": 1.0,
+        "page_numbers": [
+          3
+        ]
+      },
+      "rentable_square_footage": {
+        "value": 6840,
+        "citation": "[Page 6] of the Premises is 6,840 rentable square feet",
+        "confidence": 1.0,
+        "page_numbers": [
+          6
+        ]
+      },
+      "pro_rata_share": {
+        "value": 12.855,
+        "citation": "[Page 6] Tenant's Proportionate Share for purposes of Additional Rent is 12.855%",
+        "confidence": 1.0,
+        "page_numbers": [
+          6
+        ]
+      },
+      "permitted_use": {
+        "value": "for the operation of law office or other general office purpose",
+        "citation": "[Page 6] Tenant shall use and occupy the Premises for the operation of law office or other general office purpose.",
+        "confidence": 1.0,
+        "page_numbers": [
+          6
+        ]
+      },
+      "lease_execution_date": {
+        "value": "2010-03-04",
+        "citation": "[Page 3] THIS LEASE is made as of the 4th day of March, 2010",
+        "confidence": 1.0,
+        "page_numbers": [
+          3
+        ]
+      },
+      "lease_commencement_date": {
+        "value": "2010-08-01",
+        "citation": "[Page 3] commencing on the 1st day of August, 2010",
+        "confidence": 1.0,
+        "page_numbers": [
+          3
+        ]
+      },
+      "rent_commencement_date": {
+        "value": "2010-08-01",
+        "citation": "[Page 3] August 1, 2010 through July 31, 2011\t\t$11,934.00",
+        "confidence": 0.98,
+        "page_numbers": [
+          3
+        ]
+      },
+      "lease_expiration_date": {
+        "value": "2021-02-28",
+        "citation": "[Page 3] terminating on the 28th day of February, 2021",
+        "confidence": 1.0,
+        "page_numbers": [
+          3
+        ]
+      },
+      "lease_term_months": {
+        "value": 127,
+        "citation": "[Page 3] for the term of Ten (10) years Seven (7) months",
+        "confidence": 1.0,
+        "page_numbers": [
+          3
+        ]
+      },
+      "rent_schedule_start_dates": {
+        "value": [
+          "2010-08-01",
+          "2011-08-01",
+          "2012-08-01",
+          "2013-08-01",
+          "2014-08-01",
+          "2015-08-01",
+          "2016-08-01",
+          "2017-08-01",
+          "2018-08-01",
+          "2019-08-01",
+          "2020-08-01"
+        ],
+        "citation": "[Page 3] August 1, 2010 through July 31, 2011; [Page 3] August 1, 2011 through July 31, 2012; [Page 3] August 1, 2012 through July 31, 2013; [Page 3] August 1, 2013 through July 31, 2014; [Page 3] August 1, 2014 through July 31, 2015; [Page 3] August 1, 2015 through July 31, 2016; [Page 3] August 1, 2016 through July 31, 2017; [Page 3] August 1, 2017 through July 31, 2018; [Page 3] August 1, 2018 through July 31, 2019; [Page 3] August 1, 2019 through July 31, 2020; [Page 3] August 1, 2020 through February 28, 2021",
+        "confidence": 1.0,
+        "page_numbers": [
+          3
+        ]
+      },
+      "rent_schedule_end_dates": {
+        "value": [
+          "2011-07-31",
+          "2012-07-31",
+          "2013-07-31",
+          "2014-07-31",
+          "2015-07-31",
+          "2016-07-31",
+          "2017-07-31",
+          "2018-07-31",
+          "2019-07-31",
+          "2020-07-31",
+          "2021-02-28"
+        ],
+        "citation": "[Page 3] August 1, 2010 through July 31, 2011; August 1, 2011 through July 31, 2012; August 1, 2012 through July 31, 2013; August 1, 2013 through July 31, 2014; August 1, 2014 through July 31, 2015; August 1, 2015 through July 31, 2016; August 1, 2016 through July 31, 2017; August 1, 2017 through July 31, 2018; August 1, 2018 through July 31, 2019; August 1, 2019 through July 31, 2020; August 1, 2020 through February 28, 2021",
+        "confidence": 1.0,
+        "page_numbers": [
+          3
+        ]
+      },
+      "rent_schedule_monthly_rent": {
+        "value": [
+          11934,
+          12196,
+          12458,
+          12720,
+          12982,
+          13244,
+          13506,
+          13768,
+          14030,
+          14292,
+          14554
+        ],
+        "citation": "[Page 3] MONTHLY BASE RENT\n\nAugust 1, 2010 through July 31, 2011\t\t$11,934.00\nAugust 1, 2011 through July 31, 2012\t\t$12,196.00\nAugust 1, 2012 through July 31, 2013\t\t$12,458.00\nAugust 1, 2013 through July 31, 2014\t\t$12,720.00\nAugust 1, 2014 through July 31, 2015\t\t$12,982.00\nAugust 1, 2015 through July 31, 2016\t\t$13,244.00\nAugust 1, 2016 through July 31, 2017\t\t$13,506.00\nAugust 1, 2017 through July 31, 2018\t\t$13,768.00\nAugust 1, 2018 through July 31, 2019\t\t$14,030.00\nAugust 1, 2019 through July 31, 2020\t\t$14,292.00\nAugust 1, 2020 through February 28, 2021\t\t$14,554.00",
+        "confidence": 1.0,
+        "page_numbers": [
+          3
+        ]
+      },
+      "rent_schedule_annual_rent_per_rsf": {
+        "value": [
+          20.94,
+          21.4,
+          21.86,
+          22.32,
+          22.78,
+          23.24,
+          23.69,
+          24.15,
+          24.61,
+          25.07,
+          25.53
+        ],
+        "citation": "[Page 3] approximately 6,840 rentable square feet; [Page 3] August 1, 2010 through July 31, 2011\t\t$11,934.00\nAugust 1, 2011 through July 31, 2012\t\t$12,196.00\nAugust 1, 2012 through July 31, 2013\t\t$12,458.00\nAugust 1, 2013 through July 31, 2014\t\t$12,720.00\nAugust 1, 2014 through July 31, 2015\t\t$12,982.00\nAugust 1, 2015 through July 31, 2016\t\t$13,244.00\nAugust 1, 2016 through July 31, 2017\t\t$13,506.00\nAugust 1, 2017 through July 31, 2018\t\t$13,768.00\nAugust 1, 2018 through July 31, 2019\t\t$14,030.00\nAugust 1, 2019 through July 31, 2020\t\t$14,292.00\nAugust 1, 2020 through February 28, 2021\t\t$14,554.00",
+        "confidence": 0.99,
+        "page_numbers": [
+          3
+        ]
+      },
+      "total_base_rent": {
+        "value": null,
+        "citation": "",
+        "confidence": 0.9
+      },
+      "base_rent_escalation": {
+        "value": "fixed steps per schedule",
+        "citation": "[Page 3] August 1, 2010 through July 31, 2011\t\t$11,934.00\nAugust 1, 2011 through July 31, 2012\t\t$12,196.00",
+        "confidence": 1.0,
+        "page_numbers": [
+          3
+        ]
+      },
+      "free_rent_months": {
+        "value": null,
+        "citation": "",
+        "confidence": 0.9
+      },
+      "security_deposit_amount": {
+        "value": 310000,
+        "citation": "[Page 15] Tenant has deposited with 250 S. HARBOR, LLC. the sum of Three Hundred Ten Thousand and 00/100 Dollars ($310,000.00)",
+        "confidence": 1.0,
+        "page_numbers": [
+          15
+        ]
+      },
+      "letter_of_credit_required": {
+        "value": false,
+        "citation": "[Page 16] In lieu of some or all of the Collateral, Tenant may furnish Landlord an irrevocable Letter of Credit",
+        "confidence": 1.0,
+        "page_numbers": [
+          16
+        ]
+      },
+      "expense_structure": {
+        "value": "Tenant's Proportionate Share of the Operating Expenses (as hereinafter defined) which are in excess of the Operating Expenses incurred in the Base Year of 2011",
+        "citation": "[Page 4] Tenant's Proportionate Share of the Operating Expenses (as hereinafter defined) which are in excess of the Operating Expenses incurred in the Base Year of 2011",
+        "confidence": 1.0,
+        "page_numbers": [
+          4
+        ]
+      },
+      "base_year_expenses": {
+        "value": 2011,
+        "citation": "[Page 4] Operating Expenses incurred in the Base Year of 2011",
+        "confidence": 1.0,
+        "page_numbers": [
+          4
+        ]
+      },
+      "base_year_taxes": {
+        "value": 2011,
+        "citation": "[Page 3] Taxes which are in excess of the Taxes paid in the Base Year of 2011",
+        "confidence": 1.0,
+        "page_numbers": [
+          3
+        ]
+      },
+      "electricity_provision": {
+        "value": "separately metered and shall be the sole responsibility of Tenant, and shall be billed by Landlord and paid by Tenant as Additional Rent",
+        "citation": "[Page 6] separately metered and shall be the sole responsibility of Tenant, and shall be billed by Landlord and paid by Tenant as Additional Rent",
+        "confidence": 1.0,
+        "page_numbers": [
+          6
+        ]
+      },
+      "parking_spaces": {
+        "value": null,
+        "citation": "",
+        "confidence": 1.0
+      },
+      "parking_monthly_charge": {
+        "value": null,
+        "citation": "",
+        "confidence": 1.0
+      },
+      "ti_allowance_total": {
+        "value": 389500,
+        "citation": "[Page 20] Landlord, at Landlord's sole cost and expense up to Three Hundred Eighty-Nine Thousand Five Hundred and 00/100 Dollars ($389,500.00, \"Landlord Contribution\")",
+        "confidence": 1.0,
+        "page_numbers": [
+          20
+        ]
+      },
+      "renewal_option_exists": {
+        "value": true,
+        "citation": "[Page 16] Tenant shall have the option to renew the term of this Lease for one additional period of Five (5) years",
+        "confidence": 1.0,
+        "page_numbers": [
+          16
+        ]
+      },
+      "renewal_options_count": {
+        "value": 1,
+        "citation": "[Page 16] one additional period of Five (5) years",
+        "confidence": 1.0,
+        "page_numbers": [
+          16
+        ]
+      },
+      "renewal_term_months": {
+        "value": [
+          60
+        ],
+        "citation": "[Page 16] one additional period of Five (5) years",
+        "confidence": 1.0,
+        "page_numbers": [
+          16
+        ]
+      },
+      "renewal_notice_months": {
+        "value": [
+          null
+        ],
+        "citation": "",
+        "confidence": 0.0
+      },
+      "early_termination_right": {
+        "value": true,
+        "citation": "[Page 17] Tenant shall have the right to terminate this Lease, said termination to be effective February 28, 2017",
+        "confidence": 1.0,
+        "page_numbers": [
+          17
+        ]
+      },
+      "termination_fee_description": {
+        "value": "the unamortized amount of all brokers commissions and abated rent Landlord incurred relative to this Lease and (ii) the undeprecated build-out costs Landlord incurred relative to this Lease, each amortized/depreciated over the original rental stream of this Lease at 9% interest thereon; plus an amount equal to five (5) months of the then monthly Base Rent",
+        "citation": "[Page 17] a termination fee (the \"Fee\") consisting of (i) the unamortized amount of all brokers commissions and abated rent Landlord incurred relative to this Lease and (ii) the undeprecated build-out costs Landlord incurred relative to this Lease, each amortized/depreciated over the original rental stream of this Lease at 9% interest thereon; plus an amount equal to five (5) months of the then monthly Base Rent.",
+        "confidence": 1.0,
+        "page_numbers": [
+          17
+        ]
+      },
+      "right_to_sublet": {
+        "value": null,
+        "citation": "",
+        "confidence": 0.0
+      },
+      "guarantor_name": {
+        "value": null,
+        "citation": "",
+        "confidence": 1.0
+      },
+      "broker_names": {
+        "value": [
+          "PINNACLE REALTY"
+        ],
+        "citation": "[Page 16] The Tenant represents that the Tenant has dealt only with PINNACLE REALTY, as broker",
+        "confidence": 1.0,
+        "page_numbers": [
+          16
+        ]
+      },
+      "late_fee": {
+        "value": "All payments becoming due under this Lease and remaining unpaid five (5) business days after written notice of past due will be subject to a Three Hundred and 00/100 Dollars ($300.00) late charge and shall bear interest until paid at the annual rate of two (2%) percent in excess of the Corporate base rate then announced from time to time by FIRST MERIDIAN unless a lesser rate shall then be the maximum rate permissible by law with respect thereto, in which event said lesser rate shall be charged.",
+        "citation": "[Page 14] remaining unpaid five (5) business days after written notice of past due will be subject to a Three Hundred and 00/100 Dollars ($300.00) late charge and shall bear interest until paid at the annual rate of two (2%) percent in excess of the Corporate base rate then announced from time to time by FIRST MERIDIAN unless a lesser rate shall then be the maximum rate permissible by law",
+        "confidence": 1.0,
+        "page_numbers": [
+          14
+        ]
+      },
+      "holdover_rent": {
+        "value": null,
+        "citation": "",
+        "confidence": 0.0
+      }
+    }
+  ],
+  "metadata": {
+    "model_calls": 9,
+    "tokens_in": 107743,
+    "tokens_out": 48934,
+    "cost_usd": 0.204443,
+    "models": {
+      "z-ai/glm-5.3-flash": {
+        "calls": 6,
+        "tokens_in": 43296,
+        "tokens_out": 44601,
+        "cost_usd": 0.0
+      },
+      "openai/gpt-6.1-sol": {
+        "calls": 3,
+        "tokens_in": 64447,
+        "tokens_out": 4333,
+        "cost_usd": 0.204443
+      }
+    },
+    "latency_ms": 330952
+  }
+}
